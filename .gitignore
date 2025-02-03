@@ -1,0 +1,18 @@
+# Local secrets & environment configuration (never push to GitHub)
+app/etc/local.php
+.env
+*.env
+
+# Composer vendor libraries (restore via composer install)
+vendor/
+
+# Logs, OS files & backup archives
+PayPal.log
+*.log
+.DS_Store
+Thumbs.db
+*.zip
+
+# Helper scripts / intermediate SQL seeds
+database/novabuy_fresh_seed.sql
+database/rebuild_git_history.sh
