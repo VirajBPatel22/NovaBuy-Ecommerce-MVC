@@ -1,0 +1,101 @@
+<?php
+$data = $this->CategoryData();
+$customer = $this->customerDetail();
+?>
+<header class="nv-navbar navbar navbar-expand-lg">
+    <div class="nv-container nv-navbar-inner w-100">
+        <a href="<?php echo Mage::getBaseUrl(); ?>" class="nv-brand" aria-label="NovaBuy Home">
+            <span class="nv-brand-mark">
+                <img src="<?php echo Mage::getBaseUrl() . 'Media/logo/novabuy-mark.svg?v=1'; ?>" alt="NovaBuy">
+            </span>
+            <span class="nv-brand-text">
+                <span class="nv-brand-name">Nova<span class="nv-brand-accent">Buy</span><span class="nv-brand-dot">.</span></span>
+                <span class="nv-brand-tagline">Curated Living</span>
+            </span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#categoryMenu" aria-controls="categoryMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="categoryMenu">
+            <ul class="nv-nav-links navbar-nav mx-lg-auto my-2 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo Mage::getBaseUrl(); ?>">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo $this->getUrl('catalog/product/list'); ?>">Shop All</a>
+                </li>
+                <?php foreach ($data as $category1): ?>
+                    <?php if ($category1->getParentId() == 1): ?>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <?php echo htmlspecialchars($category1->getName()); ?>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item fw-semibold" href="<?php echo $this->getUrl('catalog/product/list'); ?>/?id=<?php echo $category1->getCategoryId(); ?>">
+                                        All <?php echo htmlspecialchars($category1->getName()); ?>
+                                    </a>
+                                </li>
+                                <?php foreach ($data as $subcategory): ?>
+                                    <?php if ($subcategory->getParentId() == $category1->getCategoryId()): ?>
+                                        <li>
+                                            <a class="dropdown-item" href="<?php echo $this->getUrl('catalog/product/list'); ?>/?id=<?php echo $subcategory->getCategoryId(); ?>">
+                                                <?php echo htmlspecialchars($subcategory->getName()); ?>
+                                            </a>
+                                        </li>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+
+            <div class="nv-user-bar cartdata">
+                <?php if ($customer->getCustomerId()): ?>
+                    <div class="dropdown">
+                        <a class="nv-user-pill dropdown-toggle text-decoration-none" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-regular fa-user"></i>
+                            <span><?php echo htmlspecialchars($customer->getFirstName()); ?></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="<?php echo $this->getUrl('customer/account_profile/dashboard'); ?>"><i class="fa-regular fa-id-card me-2"></i>My Profile</a></li>
+                            <li><a class="dropdown-item" href="<?php echo $this->getUrl('checkout/order/yourorder'); ?>"><i class="fa-solid fa-box-open me-2"></i>My Orders</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="<?php echo $this->getUrl('customer/account/logout'); ?>"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                <?php else: ?>
+                    <div class="dropdown">
+                        <a class="nv-btn nv-btn-outline nv-btn-sm dropdown-toggle" href="#" id="loginRoleDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-regular fa-user"></i> Login
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginRoleDropdown">
+                            <li>
+                                <a class="dropdown-item" href="<?php echo $this->getUrl('customer/account/login'); ?>">
+                                    <i class="fa-regular fa-user me-2 text-primary"></i>Login as Customer
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="<?php echo $this->getUrl('admin/account/login'); ?>">
+                                    <i class="fa-solid fa-shield-halved me-2" style="color: var(--nv-accent);"></i>Login as Admin
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="<?php echo $this->getUrl('customer/account/registration'); ?>" class="nv-btn nv-btn-accent nv-btn-sm d-none d-sm-inline-flex">
+                        Register
+                    </a>
+                <?php endif; ?>
+
+                <a href="<?php echo $this->getUrl('checkout/cart/index'); ?>" class="nv-cart-btn text-decoration-none">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Cart</span>
+                    <span class="nv-cart-badge cartcount"><?php echo (int)$this->getcount(); ?></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

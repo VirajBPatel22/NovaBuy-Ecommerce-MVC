@@ -1,0 +1,63 @@
+<footer class="nv-footer">
+    <div class="nv-container">
+        <div class="nv-footer-grid">
+            <div>
+                <a href="<?php echo Mage::getBaseUrl(); ?>" class="nv-brand nv-footer-brand text-decoration-none">
+                    <span class="nv-brand-mark">
+                        <img src="<?php echo Mage::getBaseUrl() . 'Media/logo/novabuy-mark.svg?v=1'; ?>" alt="NovaBuy">
+                    </span>
+                    <span class="nv-brand-text">
+                        <span class="nv-brand-name nv-brand-name-light">Nova<span class="nv-brand-accent-light">Buy</span><span class="nv-brand-dot">.</span></span>
+                        <span class="nv-brand-tagline" style="color:#94a3b8;">Curated Living</span>
+                    </span>
+                </a>
+                <p style="color:#94a3b8; font-size:0.9rem; max-width:340px; margin-bottom:16px;">
+                    Thoughtfully curated furniture, seating, tables, and living essentials crafted for modern homes and workspaces.
+                </p>
+                <div class="d-flex gap-2">
+                    <span class="nv-badge nv-badge-indigo"><i class="fa-solid fa-shield-halved"></i> PayPal &amp; COD</span>
+                    <span class="nv-badge nv-badge-success"><i class="fa-solid fa-truck-fast"></i> Fast Dispatch</span>
+                </div>
+            </div>
+
+            <div>
+                <h6>Shop</h6>
+                <ul>
+                    <li><a href="<?php echo Mage::getBaseUrl(); ?>">Home</a></li>
+                    <li><a href="<?php echo $this->getUrl('catalog/product/list'); ?>">All Products</a></li>
+                    <li><a href="<?php echo $this->getUrl('checkout/cart/index'); ?>">Shopping Cart</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h6>Account</h6>
+                <ul>
+                    <li><a href="<?php echo $this->getUrl('customer/account/login'); ?>">Customer Login</a></li>
+                    <li><a href="<?php echo $this->getUrl('customer/account/registration'); ?>">Create Account</a></li>
+                    <li><a href="<?php echo $this->getUrl('customer/account_profile/dashboard'); ?>">My Profile</a></li>
+                    <li><a href="<?php echo $this->getUrl('checkout/order/yourorder'); ?>">Order History</a></li>
+                    <li><a href="<?php echo $this->getUrl('admin/account/login'); ?>">Admin Login</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h6>Promise</h6>
+                <ul>
+                    <li><span style="color:#cbd5e1; font-size:0.88rem;"><i class="fa-solid fa-check me-2 text-success"></i>15-Day Easy Returns</span></li>
+                    <li><span style="color:#cbd5e1; font-size:0.88rem;"><i class="fa-solid fa-check me-2 text-success"></i>Verified Quality Craft</span></li>
+                    <li><span style="color:#cbd5e1; font-size:0.88rem;"><i class="fa-solid fa-check me-2 text-success"></i>Dedicated Support</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="nv-footer-bottom">
+            <span>&copy; <?php echo date('Y'); ?> NovaBuy. All rights reserved.</span>
+            <a href="#" style="color:#cbd5e1; font-weight:600;" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <i class="fa-solid fa-arrow-up me-1"></i> Back to Top
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.4.1/swiper-bundle.min.js"></script>

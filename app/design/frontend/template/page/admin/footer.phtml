@@ -1,0 +1,23 @@
+<footer class="mt-auto py-4 border-top" style="background:var(--nv-surface);">
+    <div class="nv-admin-main py-0 d-flex justify-content-between align-items-center flex-wrap gap-2" style="font-size:0.85rem; color:var(--nv-text-muted);">
+        <span>&copy; <?php echo date('Y'); ?> NovaBuy Admin Portal</span>
+        <span>Storefront Management Console</span>
+    </div>
+</footer>
+
+<button id="scrollToTopBtn" class="nv-scroll-top" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+if (scrollToTopBtn) {
+    window.addEventListener('scroll', () => {
+        scrollToTopBtn.style.display = window.scrollY > 200 ? 'flex' : 'none';
+    });
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+</script>

@@ -1,0 +1,60 @@
+<header class="nv-admin-nav">
+    <div class="nv-admin-nav-inner">
+        <a href="<?php echo $this->getUrl("admin/dashboard/list"); ?>" class="nv-admin-brand" aria-label="NovaBuy Admin Portal">
+            <span class="nv-brand-mark nv-brand-mark-sm">
+                <img src="<?php echo Mage::getBaseUrl() . 'Media/logo/novabuy-mark.svg?v=1'; ?>" alt="NovaBuy">
+            </span>
+            <span class="nv-brand-name nv-brand-name-light">Nova<span class="nv-brand-accent-light">Buy</span></span>
+            <span class="nv-admin-brand-pill">Admin</span>
+        </a>
+
+        <nav>
+            <ul class="nv-admin-menu">
+                <?php if ($this->isAllowed('dashboard')): ?>
+                    <li>
+                        <a href="<?php echo $this->getUrl("admin/dashboard/list"); ?>">
+                            <i class="fa-solid fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                <?php endif; ?>
+                <?php if ($this->isAllowed('product')): ?>
+                    <li>
+                        <a href="<?php echo $this->getUrl("admin/product_index/list"); ?>">
+                            <i class="fa-solid fa-box"></i> Products
+                        </a>
+                    </li>
+                <?php endif; ?>
+                <?php if ($this->isAllowed('category')): ?>
+                    <li>
+                        <a href="<?php echo $this->getUrl("admin/category_index/list"); ?>">
+                            <i class="fa-solid fa-list"></i> Categories
+                        </a>
+                    </li>
+                <?php endif; ?>
+                <?php if ($this->isAllowed('order')): ?>
+                    <li>
+                        <a href="<?php echo $this->getUrl("admin/order/list"); ?>">
+                            <i class="fa-solid fa-shopping-cart"></i> Orders
+                        </a>
+                    </li>
+                <?php endif; ?>
+                <li>
+                    <a href="<?php echo Mage::getBaseUrl(); ?>" target="_blank">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Storefront
+                    </a>
+                </li>
+                <li>
+                    <?php if (is_null($this->getLogin())): ?>
+                        <a href="<?php echo $this->getUrl("admin/account/login"); ?>" style="background: rgba(79,70,229,0.25); color:#fff;">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </a>
+                    <?php else: ?>
+                        <a href="<?php echo $this->getUrl("admin/account/logout"); ?>" style="background: rgba(220,38,38,0.18); color:#fca5a5;">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </a>
+                    <?php endif; ?>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>

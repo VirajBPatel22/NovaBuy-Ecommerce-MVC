@@ -1,0 +1,17 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaBuy — Modern Home &amp; Living</title>
+<link rel="icon" type="image/svg+xml" href="<?php echo Mage::getBaseUrl() . 'Media/logo/novabuy-mark.svg?v=1'; ?>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.4.1/swiper-bundle.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<?php foreach ($this->getJs() as $js): ?>
+    <script src="<?php echo Mage::getBaseUrl() . 'js/' . $js . '?v=13' ?>"></script>
+<?php endforeach; ?>
+<?php foreach ($this->getCss() as $css): ?>
+    <link rel="stylesheet" href="<?php echo Mage::getBaseUrl() . 'css/' . $css . '?v=13' ?>">
+<?php endforeach; ?>
