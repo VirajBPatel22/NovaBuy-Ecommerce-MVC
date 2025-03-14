@@ -1,0 +1,19 @@
+<div class="nv-page-wrap">
+    <div class="nv-page-header" style="margin-bottom: 24px;">
+        <div>
+            <div class="nv-section-kicker">Storefront Catalog</div>
+            <h1 class="nv-page-title">Explore All Products</h1>
+            <p class="nv-page-sub">Refine by category, finish color, or brand to discover pieces tailored to your space.</p>
+        </div>
+    </div>
+
+    <div class="nv-catalog-layout">
+        <aside>
+            <?php $this->getChildHtml('filter'); ?>
+        </aside>
+
+        <section class="product-section">
+            <?php $this->getChildHtml('product'); ?>
+        </section>
+    </div>
+</div>

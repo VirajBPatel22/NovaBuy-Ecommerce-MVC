@@ -1,0 +1,72 @@
+<?php
+$data1 = $this->getProduct();
+$datafilter = $this->filterdata();
+$category = $this->getcategoryname();
+
+$request = Mage::getModel('core/request');
+$selectedIds = array_filter(explode(',', (string)$request->getQuery('id')));
+$selectedColors = array_map('strtolower', array_filter(explode(',', (string)$request->getQuery('color'))));
+$selectedBrands = array_map('strtolower', array_filter(explode(',', (string)$request->getQuery('brand'))));
+?>
+<div class="nv-filter-sidebar">
+    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+        <h5 class="mb-0 fw-bold" style="font-size:1rem;">Filters</h5>
+        <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" style="font-size:0.8rem; font-weight:600;">Reset</a>
+    </div>
+
+    <form id="filter-form" method="get">
+        <div class="nv-filter-group">
+            <div class="nv-filter-title">Categories</div>
+            <label class="nv-check-item fw-semibold">
+                <input type="checkbox" id="selectAll">
+                <span>Select All</span>
+            </label>
+            <?php foreach ($category as $data): ?>
+                <?php if ($data->getCategoryId() == 1) continue; ?>
+                <label class="nv-check-item">
+                    <input type="checkbox" class="category" name="id[]" value="<?php echo $data->getCategoryId(); ?>" <?php echo in_array((string)$data->getCategoryId(), $selectedIds) ? 'checked' : ''; ?>>
+                    <span><?php echo htmlspecialchars($data->getName()); ?></span>
+                </label>
+            <?php endforeach; ?>
+        </div>
+
+        <?php
+        $colors = [];
+        $brands = [];
+        foreach ($datafilter as $detail) {
+            $color = $detail->getColor();
+            if (!empty($color) && !in_array(strtolower($color), $colors)) {
+                $colors[] = strtolower($color);
+            }
+            $brand = $detail->getBrand();
+            if (!empty($brand) && !in_array(strtolower($brand), $brands)) {
+                $brands[] = strtolower($brand);
+            }
+        }
+        ?>
+
+        <?php if (!empty($colors)): ?>
+        <div class="nv-filter-group">
+            <div class="nv-filter-title">Color</div>
+            <?php foreach ($colors as $color): ?>
+                <label class="nv-check-item">
+                    <input type="checkbox" name="color[]" value="<?php echo htmlspecialchars($color); ?>" <?php echo in_array($color, $selectedColors) ? 'checked' : ''; ?>>
+                    <span><?php echo htmlspecialchars(ucfirst($color)); ?></span>
+                </label>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+
+        <?php if (!empty($brands)): ?>
+        <div class="nv-filter-group">
+            <div class="nv-filter-title">Brand</div>
+            <?php foreach ($brands as $brand): ?>
+                <label class="nv-check-item">
+                    <input type="checkbox" name="brand[]" value="<?php echo htmlspecialchars($brand); ?>" <?php echo in_array($brand, $selectedBrands) ? 'checked' : ''; ?>>
+                    <span><?php echo htmlspecialchars(ucwords($brand)); ?></span>
+                </label>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+    </form>
+</div>
