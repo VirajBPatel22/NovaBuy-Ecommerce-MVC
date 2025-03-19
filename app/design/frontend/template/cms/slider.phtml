@@ -1,0 +1,253 @@
+<?php
+$products = $this->getProducts();
+$categories = Mage::getModel('catalog/category')->getCollection()->getData();
+$featuredProduct = !empty($products) ? $products[0] : null;
+$subCategories = [];
+if (!empty($categories)) {
+    foreach ($categories as $cat) {
+        if ($cat->getParentId() != 1 && $cat->getCategoryId() != 1) {
+            $subCategories[] = $cat;
+        }
+    }
+    if (empty($subCategories)) {
+        $subCategories = $categories;
+    }
+}
+?>
+
+<!-- Hero Section -->
+<section class="nv-hero">
+    <div class="nv-container">
+        <div class="nv-hero-grid">
+            <div>
+                <div class="nv-hero-kicker">
+                    <i class="fa-solid fa-sparkles"></i> Curated Collection <?php echo date('Y'); ?>
+                </div>
+                <h1 class="nv-hero-title">Elevate Every Room with Timeless Design.</h1>
+                <p class="nv-hero-sub">
+                    Discover handcrafted sofas, ergonomic work chairs, solid wood dining sets, and architectural statement pieces built for everyday comfort.
+                </p>
+                <div class="nv-hero-actions">
+                    <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-primary nv-btn-lg">
+                        Shop Collection <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#featured-categories" class="nv-btn nv-btn-outline nv-btn-lg">
+                        Browse Categories
+                    </a>
+                </div>
+                <div class="nv-hero-stats">
+                    <div class="nv-hero-stat">
+                        <strong><?php echo !empty($products) ? count($products) . '+' : '10+'; ?></strong>
+                        <span>Curated Pieces</span>
+                    </div>
+                    <div class="nv-hero-stat">
+                        <strong>15-Day</strong>
+                        <span>Hassle-Free Returns</span>
+                    </div>
+                    <div class="nv-hero-stat">
+                        <strong>PayPal &amp; COD</strong>
+                        <span>Flexible Payments</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <?php if ($featuredProduct): ?>
+                <div class="nv-hero-showcase">
+                    <div class="nv-hero-showcase-img">
+                        <img src="<?php echo Mage::getBaseUrl() . $featuredProduct->getImage(); ?>" alt="<?php echo htmlspecialchars($featuredProduct->getName()); ?>">
+                    </div>
+                    <div class="nv-hero-showcase-meta">
+                        <div>
+                            <span class="nv-badge nv-badge-indigo mb-2">Featured Piece</span>
+                            <h5 class="mb-1 fw-bold" style="font-size:1.05rem;"><?php echo htmlspecialchars($featuredProduct->getName()); ?></h5>
+                            <div class="fw-bold" style="color:var(--nv-accent); font-size:1.15rem;">₹<?php echo number_format((float)$featuredProduct->getPrice(), 2); ?></div>
+                        </div>
+                        <a href="<?php echo $this->getUrl('catalog/product/view'); ?>/?id=<?php echo $featuredProduct->getProductId(); ?>" class="nv-btn nv-btn-primary">
+                            Explore <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Strip -->
+<section class="nv-trust-strip">
+    <div class="nv-container">
+        <div class="nv-trust-grid">
+            <div class="nv-trust-item">
+                <div class="nv-trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <div>
+                    <h6>Reliable Delivery</h6>
+                    <p>Standard &amp; express shipping</p>
+                </div>
+            </div>
+            <div class="nv-trust-item">
+                <div class="nv-trust-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                <div>
+                    <h6>15-Day Returns</h6>
+                    <p>Simple order cancellations</p>
+                </div>
+            </div>
+            <div class="nv-trust-item">
+                <div class="nv-trust-icon"><i class="fa-solid fa-lock"></i></div>
+                <div>
+                    <h6>Secure Checkout</h6>
+                    <p>PayPal &amp; Cash on Delivery</p>
+                </div>
+            </div>
+            <div class="nv-trust-item">
+                <div class="nv-trust-icon"><i class="fa-solid fa-award"></i></div>
+                <div>
+                    <h6>Crafted Quality</h6>
+                    <p>Solid wood &amp; ergonomic build</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Category -->
+<?php if (!empty($subCategories)): ?>
+<section class="nv-section" id="featured-categories" style="padding-bottom: 16px;">
+    <div class="nv-container">
+        <div class="nv-section-head">
+            <div>
+                <div class="nv-section-kicker">Explore Spaces</div>
+                <h2 class="nv-section-title">Shop by Category</h2>
+            </div>
+            <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+                View All Products <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="nv-category-grid">
+            <?php
+            $getCategoryIcon = function ($name) {
+                $n = strtolower((string) $name);
+                if (str_contains($n, 'bed') && !str_contains($n, 'sofa')) return 'fa-bed';
+                if (str_contains($n, 'wardrobe') || str_contains($n, 'cabinet') || str_contains($n, 'cupboard')) return 'fa-door-closed';
+                if (str_contains($n, 'chair')) return 'fa-chair';
+                if (str_contains($n, 'dining')) return 'fa-utensils';
+                if (str_contains($n, 'kitchen') || str_contains($n, 'island')) return 'fa-kitchen-set';
+                if (str_contains($n, 'table')) return 'fa-table-cells-large';
+                return 'fa-couch';
+            };
+            foreach (array_slice($subCategories, 0, 10) as $cat):
+            ?>
+                <a href="<?php echo $this->getUrl('catalog/product/list'); ?>/?id=<?php echo $cat->getCategoryId(); ?>" class="nv-category-card">
+                    <div class="nv-category-icon">
+                        <i class="fa-solid <?php echo $getCategoryIcon($cat->getName()); ?>"></i>
+                    </div>
+                    <div>
+                        <div class="nv-category-name"><?php echo htmlspecialchars($cat->getName()); ?></div>
+                        <div style="font-size:0.78rem; color:var(--nv-text-muted);">Browse collection</div>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<!-- Exclusive Products Carousel -->
+<section class="nv-section">
+    <div class="nv-container">
+        <div class="nv-section-head">
+            <div>
+                <div class="nv-section-kicker">Trending Now</div>
+                <h2 class="nv-section-title">Our Exclusive Products</h2>
+            </div>
+            <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-primary nv-btn-sm">
+                Explore Full Catalog <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="nv-swiper-wrap">
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    <?php if (!empty($products)): ?>
+                        <?php foreach (array_slice($products, 0, 16) as $product): ?>
+                            <div class="swiper-slide">
+                                <div class="nv-product-card">
+                                    <a href="<?php echo $this->getUrl('catalog/product/view'); ?>/?id=<?php echo $product->getProductId(); ?>" class="nv-product-media">
+                                        <img src="<?php echo Mage::getBaseUrl() . $product->getImage(); ?>" alt="<?php echo htmlspecialchars($product->getName()); ?>">
+                                    </a>
+                                    <div class="nv-product-body">
+                                        <div class="nv-product-title"><?php echo htmlspecialchars($product->getName()); ?></div>
+                                        <div class="nv-product-price">₹<?php echo number_format((float)$product->getPrice(), 2); ?></div>
+                                        <a href="<?php echo $this->getUrl('catalog/product/view'); ?>/?id=<?php echo $product->getProductId(); ?>" class="nv-btn nv-btn-outline nv-btn-sm nv-btn-block">
+                                            View Product
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="swiper-slide">
+                            <div class="nv-card nv-card-pad text-center">No products available yet.</div>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Editorial CTA Spotlight -->
+<section class="nv-section" style="padding-top: 0;">
+    <div class="nv-container">
+        <div class="nv-spotlight">
+            <div>
+                <span class="nv-badge nv-badge-indigo mb-3">NovaBuy Living</span>
+                <h3>Designed for Comfort. Built to Last.</h3>
+                <p>Filter by category, material, color, or brand to find the exact piece that completes your space — with transparent pricing and smooth checkout.</p>
+            </div>
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-accent nv-btn-lg">
+                    Start Shopping
+                </a>
+                <a href="<?php echo $this->getUrl('customer/account/registration'); ?>" class="nv-btn nv-btn-outline nv-btn-lg">
+                    Create Account
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof Swiper !== 'undefined') {
+        new Swiper('.swiper-container', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: <?php echo (!empty($products) && count($products) > 4) ? 'true' : 'false'; ?>,
+            autoplay: {
+                delay: 3200,
+                disableOnInteraction: false
+            },
+            speed: 700,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true
+            },
+            breakpoints: {
+                576: { slidesPerView: 2 },
+                992: { slidesPerView: 3 },
+                1200: { slidesPerView: 4 }
+            }
+        });
+    }
+});
+</script>
