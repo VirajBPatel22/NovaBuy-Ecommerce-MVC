@@ -1,0 +1,120 @@
+<?php
+$data = $this->getOrder();
+?>
+<div class="nv-page-wrap">
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Order History</div>
+            <h1 class="nv-page-title">Your Orders</h1>
+        </div>
+        <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+            <i class="fa-solid fa-bag-shopping"></i> Continue Shopping
+        </a>
+    </div>
+
+    <?php if (empty($data)): ?>
+        <div class="nv-card nv-card-pad text-center py-5">
+            <i class="fa-solid fa-box-open mb-3" style="font-size:2.4rem; color:var(--nv-text-muted);"></i>
+            <h3 class="mb-2">No orders yet</h3>
+            <p class="text-muted mb-4">When you place an order, its tracking and summary will appear here.</p>
+            <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-primary">Start Shopping</a>
+        </div>
+    <?php else: ?>
+        <div class="d-flex flex-column gap-4">
+            <?php foreach ($data as $value):
+                $products = $this->getProduct($value->getOrderId());
+                $paymentStatus = $this->getorderpaymentstatus($value->getOrderId());
+                $orderStatus = $value->getOrderStatus() ?: 'pending';
+                $statusLower = strtolower($orderStatus);
+                $statusClass = ($statusLower === 'delivered') ? 'nv-badge-success' : (($statusLower === 'cancelled') ? 'nv-badge-danger' : 'nv-badge-indigo');
+            ?>
+                <div class="nv-card overflow-hidden">
+                    <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3" style="background:var(--nv-surface-muted);">
+                        <div class="d-flex flex-wrap gap-4">
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Order ID</div>
+                                <div class="fw-bold">#<?php echo htmlspecialchars($value->getOrderNumber() ?: $value->getOrderId()); ?></div>
+                            </div>
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Email</div>
+                                <a href="mailto:<?php echo htmlspecialchars($value->getEmail()); ?>" class="fw-semibold"><?php echo htmlspecialchars($value->getEmail()); ?></a>
+                            </div>
+                            <div>
+                                <div style="font-size:0.75rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Payment</div>
+                                <span class="nv-badge <?php echo ($paymentStatus === 'refund') ? 'nv-badge-warning' : 'nv-badge-success'; ?>">
+                                    <?php echo htmlspecialchars(ucfirst($paymentStatus ?: 'completed')); ?>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="nv-badge <?php echo $statusClass; ?>">
+                                Status: <?php echo htmlspecialchars(ucfirst($orderStatus)); ?>
+                            </span>
+                            <?php if ($paymentStatus != 'refund' && $statusLower !== 'cancelled'): ?>
+                                <a href="<?php echo $this->getUrl('sale/payment/refund') . '/?order_id=' . $value->getOrderId(); ?>" class="nv-btn nv-btn-danger-ghost nv-btn-sm">
+                                    Cancel Order
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="row g-4">
+                            <div class="col-lg-8">
+                                <div class="d-flex flex-column gap-3">
+                                    <?php
+                                    $total = 0;
+                                    foreach ($products as $product):
+                                        $productD = $this->getproductdetails($product->getProductId());
+                                        $total += ((float)$productD->getPrice() * (int)$product->getProductQuantity());
+                                    ?>
+                                        <div class="d-flex gap-3 p-3 rounded-3 border align-items-center" style="background:var(--nv-bg);">
+                                            <div style="width:84px; height:84px; flex-shrink:0; background:#ffffff; border-radius:10px; padding:8px; border:1px solid var(--nv-border); display:flex; align-items:center; justify-content:center;">
+                                                <img src="<?php echo Mage::getBaseUrl() . $productD->getMainImage(); ?>" alt="<?php echo htmlspecialchars($productD->getName()); ?>" style="width:100%; height:100%; object-fit:contain;">
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <h6 class="fw-bold mb-1"><?php echo htmlspecialchars($productD->getName()); ?></h6>
+                                                <div class="d-flex flex-wrap gap-3 mb-2" style="font-size:0.85rem; color:var(--nv-text-secondary);">
+                                                    <span>Qty: <strong><?php echo (int)$product->getProductQuantity(); ?></strong></span>
+                                                    <?php if ($productD->getColor()): ?><span>Color: <strong><?php echo htmlspecialchars($productD->getColor()); ?></strong></span><?php endif; ?>
+                                                    <?php if ($productD->getSize()): ?><span>Size: <strong><?php echo htmlspecialchars($productD->getSize()); ?></strong></span><?php endif; ?>
+                                                    <span>Unit Price: <strong>₹<?php echo number_format((float)$productD->getPrice(), 2); ?></strong></span>
+                                                </div>
+                                                <a href="<?php echo $this->getUrl('catalog/product/view') . '/?id=' . $product->getProductId(); ?>" style="font-size:0.85rem; font-weight:600;">
+                                                    View Product <i class="fa-solid fa-arrow-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="p-3 rounded-3 border" style="background:var(--nv-bg);">
+                                    <h6 class="fw-bold mb-3 pb-2 border-bottom">Order Summary</h6>
+                                    <div class="d-flex justify-content-between mb-2" style="font-size:0.9rem;">
+                                        <span class="text-muted">Subtotal</span>
+                                        <span class="fw-semibold">₹<?php echo number_format($total, 2); ?></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2" style="font-size:0.9rem;">
+                                        <span class="text-muted">Discount</span>
+                                        <span class="fw-semibold text-danger">-₹<?php echo number_format((float)$value->getCouponDiscount(), 2); ?></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2" style="font-size:0.9rem;">
+                                        <span class="text-muted">Shipping</span>
+                                        <span class="fw-semibold">₹<?php echo number_format((float)$value->getShippingAmount(), 2); ?></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between pt-2 mt-2 border-top fw-bold" style="font-size:1.05rem;">
+                                        <span>Total</span>
+                                        <span>₹<?php echo number_format((float)$value->getTotalAmount(), 2); ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>

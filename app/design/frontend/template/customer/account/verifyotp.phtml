@@ -1,0 +1,33 @@
+<div class="nv-auth-wrap">
+    <div class="nv-auth-card">
+        <div class="nv-auth-badge"><i class="fa-solid fa-shield-halved"></i></div>
+        <h2 class="nv-auth-title">Verify Your Identity</h2>
+        <p class="nv-auth-subtitle">Enter the 4-digit verification code sent to your email address.</p>
+
+        <form id="otpVerificationForm" method="post" action="<?php echo $this->getUrl('*/*/verify'); ?>">
+            <div class="nv-form-group">
+                <label for="otpCode" class="nv-label">Verification Code</label>
+                <input
+                    type="text"
+                    id="otpCode"
+                    name="otp"
+                    placeholder="4-digit code"
+                    required
+                    maxlength="4"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    autocomplete="one-time-code"
+                    class="nv-input text-center fw-bold"
+                    style="letter-spacing: 6px; font-size: 1.25rem;">
+            </div>
+
+            <button type="submit" class="nv-btn nv-btn-primary nv-btn-lg nv-btn-block">
+                Verify Code
+            </button>
+
+            <div class="text-center mt-4 pt-3 border-top" style="font-size:0.875rem;">
+                <a href="<?php echo $this->getUrl('*/*/forgetpassword'); ?>">Didn't receive a code? Resend</a>
+            </div>
+        </form>
+    </div>
+</div>

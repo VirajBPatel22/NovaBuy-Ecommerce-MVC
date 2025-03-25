@@ -1,0 +1,147 @@
+<?php
+$addressData = $this->getAddress()->getData();
+$editMode = false;
+$editAddress = null;
+if ($this->getRequest()->getParam('edit_address_id')) {
+    $editMode = true;
+    $editAddressId = $this->getRequest()->getParam('edit_address_id');
+    $editAddress = $this->getSingleAddress($editAddressId);
+}
+?>
+
+<div class="nv-card nv-card-pad">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <h4 class="fw-bold mb-1" style="font-size:1.15rem;">Saved Addresses</h4>
+            <p class="mb-0" style="font-size:0.875rem; color:var(--nv-text-muted);">Manage your delivery and billing locations.</p>
+        </div>
+        <?php if (!$editMode): ?>
+            <button class="nv-btn nv-btn-accent nv-btn-sm" id="addAddressBtn">
+                <i class="fa-solid fa-plus"></i> Add New Address
+            </button>
+        <?php endif; ?>
+    </div>
+
+    <div class="row g-3">
+        <?php foreach ($addressData as $address): ?>
+            <div class="col-md-6">
+                <div class="nv-card nv-card-pad h-100 d-flex flex-column" style="background:var(--nv-bg);">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="nv-badge nv-badge-neutral text-uppercase"><?php echo htmlspecialchars($address->getAddressType() ?: 'Address'); ?></span>
+                        <?php if ($address->getDefaultAddress()): ?>
+                            <span class="nv-badge nv-badge-indigo"><i class="fa-solid fa-star"></i> Default</span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="mb-3" style="font-size:0.9rem; color:var(--nv-text-secondary); line-height:1.6;">
+                        <div class="fw-semibold text-dark"><?php echo htmlspecialchars($address->getStreet()); ?></div>
+                        <div><?php echo htmlspecialchars($address->getCity()); ?>, <?php echo htmlspecialchars($address->getState()); ?> <?php echo htmlspecialchars($address->getZipCode()); ?></div>
+                        <div><?php echo htmlspecialchars($address->getCountry()); ?></div>
+                        <div class="mt-1"><i class="fa-solid fa-phone me-1"></i><?php echo htmlspecialchars($address->getPhoneNumber()); ?></div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-auto pt-2 flex-wrap">
+                        <form method="post" class="m-0">
+                            <input type="hidden" name="edit_address_id" value="<?php echo $address->getAddressId(); ?>">
+                            <button type="submit" class="nv-btn nv-btn-outline nv-btn-sm">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                        </form>
+
+                        <a href="<?php echo $this->getUrl("customer/account_address/deleteAddress") . "/?address_id=" . $address->getAddressId(); ?>" class="nv-btn nv-btn-danger-ghost nv-btn-sm">
+                            <i class="fa-regular fa-trash-can"></i> Remove
+                        </a>
+
+                        <?php if (!$address->getDefaultAddress()): ?>
+                            <a href="<?php echo $this->getUrl('customer/account_address/setdefault') . "/?address_id=" . $address->getAddressId(); ?>" class="nv-btn nv-btn-ghost nv-btn-sm">
+                                Set Default
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <div id="addressForm" class="mt-4 pt-4 border-top" style="display: <?php echo ($editMode ? 'block' : 'none'); ?>;">
+        <h5 class="fw-bold mb-3"><?php echo ($editAddress) ? "Edit Address" : "Add New Address"; ?></h5>
+        <form method="post" action="<?php echo $this->getUrl("customer/account_address/saveAddress"); ?>" id="addressFormElement">
+            <input type="hidden" name="address[address_id]" id="addressId" value="<?php echo $editAddress ? $editAddress->getAddressId() : ''; ?>">
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <label for="street" class="nv-label">Street Address</label>
+                    <input type="text" name="address[street]" id="street" class="nv-input" value="<?php echo $editAddress ? htmlspecialchars($editAddress->getStreet()) : ''; ?>" placeholder="Street Address" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="city" class="nv-label">City</label>
+                    <input type="text" name="address[city]" id="city" class="nv-input" value="<?php echo $editAddress ? htmlspecialchars($editAddress->getCity()) : ''; ?>" placeholder="City" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="state" class="nv-label">State</label>
+                    <input type="text" name="address[state]" id="state" class="nv-input" value="<?php echo $editAddress ? htmlspecialchars($editAddress->getState()) : ''; ?>" placeholder="State" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="zipcode" class="nv-label">Zip Code</label>
+                    <input type="text" name="address[zip_code]" id="zipcode" class="nv-input" value="<?php echo $editAddress ? htmlspecialchars($editAddress->getZipCode()) : ''; ?>" placeholder="Zip Code" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="country" class="nv-label">Country</label>
+                    <input type="text" name="address[country]" id="country" class="nv-input" value="<?php echo $editAddress ? htmlspecialchars($editAddress->getCountry()) : ''; ?>" placeholder="Country" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="phone" class="nv-label">Contact No</label>
+                    <input type="text" class="nv-input" id="phone" name="address[phone_number]" value="<?php echo $editAddress ? htmlspecialchars($editAddress->getPhoneNumber()) : ''; ?>" placeholder="Contact No" required>
+                </div>
+                <div class="col-md-6 d-flex flex-column justify-content-center">
+                    <label class="nv-label">Address Type</label>
+                    <div class="d-flex gap-4 pt-1">
+                        <label class="d-inline-flex align-items-center gap-2 mb-0" style="cursor:pointer;">
+                            <input type="radio" name="address[address_type]" id="type_home" value="home" <?php echo ($editAddress && $editAddress->getAddressType() == 'home') ? 'checked' : ''; ?>> Home
+                        </label>
+                        <label class="d-inline-flex align-items-center gap-2 mb-0" style="cursor:pointer;">
+                            <input type="radio" name="address[address_type]" id="type_office" value="office" <?php echo ($editAddress && $editAddress->getAddressType() == 'office') ? 'checked' : ''; ?>> Office
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="nv-btn nv-btn-success nv-btn-sm">
+                    <?php echo ($editAddress) ? "Save Changes" : "Save Address"; ?>
+                </button>
+                <?php if (!$editAddress): ?>
+                    <button type="button" id="cancelBtn" class="nv-btn nv-btn-outline nv-btn-sm">Cancel</button>
+                <?php endif; ?>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const addBtn = document.getElementById('addAddressBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const formBox = document.getElementById('addressForm');
+    const formEl = document.getElementById('addressFormElement');
+    const addrIdEl = document.getElementById('addressId');
+
+    if (addBtn) {
+        addBtn.addEventListener('click', function() {
+            formBox.style.display = 'block';
+            addBtn.style.display = 'none';
+            formEl.reset();
+            addrIdEl.value = '';
+        });
+    }
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', function() {
+            formBox.style.display = 'none';
+            if (addBtn) addBtn.style.display = 'inline-flex';
+            formEl.reset();
+            addrIdEl.value = '';
+        });
+    }
+});
+</script>

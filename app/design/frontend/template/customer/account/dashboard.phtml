@@ -1,0 +1,21 @@
+<div class="nv-page-wrap">
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Customer Account</div>
+            <h1 class="nv-page-title">My Profile &amp; Addresses</h1>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="<?php echo $this->getUrl('checkout/order/yourorder'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+                <i class="fa-solid fa-box-open"></i> My Orders
+            </a>
+            <a href="<?php echo $this->getUrl('customer/account/logout'); ?>" class="nv-btn nv-btn-danger-ghost nv-btn-sm">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-4">
+        <?php $this->getChildHtml('dashboard_details'); ?>
+        <?php $this->getChildHtml('dashboard_address'); ?>
+    </div>
+</div>
