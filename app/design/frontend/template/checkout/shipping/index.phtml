@@ -1,0 +1,123 @@
+<style>
+.nv-radio-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--nv-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--nv-transition);
+    background: var(--nv-surface);
+}
+
+.nv-radio-card:hover {
+    border-color: var(--nv-accent);
+    background: var(--nv-accent-soft);
+}
+
+.nv-radio-card input[type="radio"] {
+    accent-color: var(--nv-accent);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+</style>
+
+<div class="nv-page-wrap" style="max-width: 920px;">
+    <div class="nv-stepper">
+        <div class="nv-step done"><span class="nv-step-num"><i class="fa-solid fa-check"></i></span> Shopping Cart</div>
+        <div class="nv-step-line"></div>
+        <div class="nv-step done"><span class="nv-step-num"><i class="fa-solid fa-check"></i></span> Address</div>
+        <div class="nv-step-line"></div>
+        <div class="nv-step active"><span class="nv-step-num">3</span> Shipping &amp; Payment</div>
+    </div>
+
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Checkout Step 3</div>
+            <h1 class="nv-page-title">Shipping &amp; Payment Options</h1>
+        </div>
+        <a href="<?php echo $this->getUrl('checkout/address/index'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+            <i class="fa-solid fa-arrow-left"></i> Back to Address
+        </a>
+    </div>
+
+    <form action="<?php echo $this->getUrl("checkout/shipping/save"); ?>" method="POST">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="nv-card nv-card-pad h-100">
+                    <h5 class="fw-bold mb-3 pb-2 border-bottom"><i class="fa-solid fa-truck me-2 text-primary"></i>Delivery Method</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <label class="nv-radio-card" for="standard">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="shipping_type" id="standard" value="standard" <?php if ($this->info() == 'standard') echo 'checked'; ?>>
+                                <div>
+                                    <div class="fw-bold">Standard Delivery</div>
+                                    <div style="font-size:0.82rem; color:var(--nv-text-muted);">Estimated 3–5 business days</div>
+                                </div>
+                            </div>
+                            <span class="fw-bold">₹200</span>
+                        </label>
+
+                        <label class="nv-radio-card" for="express">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="shipping_type" id="express" value="express" <?php if ($this->info() == 'express') echo 'checked'; ?>>
+                                <div>
+                                    <div class="fw-bold">Express Delivery</div>
+                                    <div style="font-size:0.82rem; color:var(--nv-text-muted);">Priority 1–2 business days</div>
+                                </div>
+                            </div>
+                            <span class="fw-bold">₹300</span>
+                        </label>
+
+                        <label class="nv-radio-card" for="pickup">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="shipping_type" id="pickup" value="normal" <?php echo ($this->info() == 'normal' || !$this->info()) ? 'checked' : ''; ?>>
+                                <div>
+                                    <div class="fw-bold">Pick-up from Store</div>
+                                    <div style="font-size:0.82rem; color:var(--nv-text-muted);">Ready same day at showroom</div>
+                                </div>
+                            </div>
+                            <span class="nv-badge nv-badge-success">Free</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="nv-card nv-card-pad h-100 d-flex flex-column">
+                    <h5 class="fw-bold mb-3 pb-2 border-bottom"><i class="fa-solid fa-credit-card me-2 text-primary"></i>Payment Method</h5>
+                    <div class="d-flex flex-column gap-3 flex-grow-1">
+                        <label class="nv-radio-card" for="cod">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="payment_method" id="cod" value="cash on delivery" checked>
+                                <div>
+                                    <div class="fw-bold">Cash on Delivery (COD)</div>
+                                    <div style="font-size:0.82rem; color:var(--nv-text-muted);">Pay when your order arrives</div>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-money-bill-wave" style="color:var(--nv-success);"></i>
+                        </label>
+
+                        <label class="nv-radio-card" for="paypal">
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="radio" name="payment_method" id="paypal" value="Paypal">
+                                <div>
+                                    <div class="fw-bold">PayPal</div>
+                                    <div style="font-size:0.82rem; color:var(--nv-text-muted);">Fast encrypted online checkout</div>
+                                </div>
+                            </div>
+                            <i class="fa-brands fa-paypal" style="color:#003087; font-size:1.25rem;"></i>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="nv-btn nv-btn-primary nv-btn-lg nv-btn-block mt-4">
+                        <i class="fa-solid fa-lock"></i> Complete Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

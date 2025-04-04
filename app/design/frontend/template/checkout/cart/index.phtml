@@ -1,0 +1,112 @@
+<?php
+$data = $this->getCartData();
+$data1 = $this->getProductAmount();
+?>
+<div class="nv-page-wrap">
+    <div class="nv-stepper">
+        <div class="nv-step active"><span class="nv-step-num">1</span> Shopping Cart</div>
+        <div class="nv-step-line"></div>
+        <div class="nv-step"><span class="nv-step-num">2</span> Address</div>
+        <div class="nv-step-line"></div>
+        <div class="nv-step"><span class="nv-step-num">3</span> Shipping &amp; Payment</div>
+    </div>
+
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Checkout</div>
+            <h1 class="nv-page-title">Your Shopping Cart</h1>
+        </div>
+        <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+        </a>
+    </div>
+
+    <?php if (empty($data)): ?>
+        <div class="nv-card nv-card-pad text-center py-5">
+            <i class="fa-solid fa-bag-shopping mb-3" style="font-size:2.5rem; color:var(--nv-text-muted);"></i>
+            <h3 class="mb-2">Your cart is empty</h3>
+            <p class="text-muted mb-4">Looks like you haven't added any pieces to your cart yet.</p>
+            <a href="<?php echo $this->getUrl('catalog/product/list'); ?>" class="nv-btn nv-btn-primary">Explore Catalog</a>
+        </div>
+    <?php else: ?>
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+                <div class="d-flex flex-column gap-3">
+                    <?php foreach ($data as $_data): ?>
+                        <?php $product = $_data->getProduct(); ?>
+                        <div class="nv-card nv-card-pad d-flex flex-column flex-sm-row align-items-sm-center gap-4">
+                            <div style="width:110px; height:110px; flex-shrink:0; background:var(--nv-surface-muted); border-radius:12px; padding:10px; display:flex; align-items:center; justify-content:center;">
+                                <img src="<?php echo Mage::getBaseUrl() . $product->getMainImage(); ?>" alt="<?php echo htmlspecialchars($product->getName()); ?>" style="width:100%; height:100%; object-fit:contain;">
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-1" style="font-size:1.05rem;"><?php echo htmlspecialchars($product->getName()); ?></h5>
+                                <div class="mb-3" style="color:var(--nv-accent); font-weight:700; font-size:1.05rem;">
+                                    ₹<?php echo number_format((float)$_data->getPrice(), 2); ?>
+                                </div>
+
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                    <form action="<?php echo $this->getUrl("*/*/update"); ?>" method="post" class="d-flex align-items-center gap-2">
+                                        <input type="hidden" id="itemId" name="item_id" value="<?php echo $_data->getItemId(); ?>">
+                                        <label for="quantity" class="mb-0" style="font-size:0.85rem; font-weight:600; color:var(--nv-text-secondary);">Qty</label>
+                                        <input type="number" id="quantity" name="quantity" min="1" value="<?php echo $_data->getProductQuantity(); ?>" class="nv-input" style="width:76px; padding:7px 10px; text-align:center;">
+                                        <button type="submit" id="updateitem" class="nv-btn nv-btn-outline nv-btn-sm">Update</button>
+                                    </form>
+
+                                    <a href="<?php echo $this->getUrl("*/*/remove") . "/?item_id=" . $_data->getItemId(); ?>" id="removebtn" class="nv-btn nv-btn-danger-ghost nv-btn-sm">
+                                        <i class="fa-regular fa-trash-can"></i> Remove
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="nv-card nv-card-pad" style="position:sticky; top:92px;">
+                    <h4 class="fw-bold mb-3 pb-3 border-bottom" style="font-size:1.15rem;">Order Summary</h4>
+
+                    <div class="mb-3 pb-3 border-bottom">
+                        <form method="post" action="<?php echo $this->getUrl('*/*/coupon'); ?>" id="coupon-form">
+                            <input type="hidden" id="amount" value="<?php echo (float)$data1->getTotalAmount() + (float)$data1->getCouponDiscount(); ?>" name="total_price">
+                            <label for="coupon" class="nv-label">Promo Code</label>
+                            <div class="d-flex gap-2">
+                                <input type="text" id="coupon" name="coupon_code" class="nv-input" placeholder="Enter code" value="<?php echo htmlspecialchars($data1->getCouponCode()); ?>">
+                                <button type="submit" id="apply-coupon-btn" class="nv-btn nv-btn-outline">Apply</button>
+                            </div>
+                        </form>
+
+                        <?php if ($data1->getCouponCode()): ?>
+                            <div class="nv-alert nv-alert-success mt-3 mb-0 py-2 px-3">
+                                <i class="fa-solid fa-tag"></i>
+                                <span><strong><?php echo htmlspecialchars($data1->getCouponCode()); ?></strong> (-₹<?php echo number_format((float)$data1->getCouponDiscount(), 2); ?>)</span>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2" style="font-size:0.95rem;">
+                        <span style="color:var(--nv-text-secondary);">Subtotal</span>
+                        <span class="fw-semibold">₹<?php echo number_format((float)$data1->getTotalAmount() + (float)$data1->getCouponDiscount(), 2); ?></span>
+                    </div>
+
+                    <?php if ($data1->getCouponDiscount()): ?>
+                        <div class="d-flex justify-content-between mb-2" style="font-size:0.95rem;">
+                            <span style="color:var(--nv-text-secondary);">Discount</span>
+                            <span class="fw-semibold" style="color:var(--nv-success);">-₹<?php echo number_format((float)$data1->getCouponDiscount(), 2); ?></span>
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top mb-4">
+                        <span class="fw-bold" style="font-size:1.05rem;">Total</span>
+                        <span class="fw-bold" style="font-size:1.35rem; color:var(--nv-ink);">₹<?php echo number_format((float)$data1->getTotalAmount(), 2); ?></span>
+                    </div>
+
+                    <a href="<?php echo $this->getUrl("checkout/address/index"); ?>" class="nv-btn nv-btn-primary nv-btn-lg nv-btn-block">
+                        Proceed to Address <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
+</div>
