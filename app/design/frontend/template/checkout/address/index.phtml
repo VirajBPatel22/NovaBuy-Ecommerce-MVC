@@ -1,0 +1,191 @@
+<?php
+$billing = $this->getBillingAddress();
+$shipping = $this->getShippingAddress();
+$isLoggedIn = $this->isCustomerLoggedIn();
+?>
+<div class="nv-page-wrap">
+    <div class="nv-stepper">
+        <div class="nv-step done"><span class="nv-step-num"><i class="fa-solid fa-check"></i></span> Shopping Cart</div>
+        <div class="nv-step-line"></div>
+        <div class="nv-step active"><span class="nv-step-num">2</span> Address</div>
+        <div class="nv-step-line"></div>
+        <div class="nv-step"><span class="nv-step-num">3</span> Shipping &amp; Payment</div>
+    </div>
+
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Checkout Step 2</div>
+            <h1 class="nv-page-title">Billing &amp; Shipping Details</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <?php if ($isLoggedIn): ?>
+                <span class="nv-badge nv-badge-success"><i class="fa-solid fa-user-check"></i> Auto-filled from your account</span>
+            <?php else: ?>
+                <a href="<?php echo $this->getUrl('customer/account/login'); ?>" class="nv-btn nv-btn-ghost nv-btn-sm">
+                    <i class="fa-regular fa-user"></i> Sign in to auto-fill
+                </a>
+            <?php endif; ?>
+            <a href="<?php echo $this->getUrl('checkout/cart/index'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+                <i class="fa-solid fa-arrow-left"></i> Back to Cart
+            </a>
+        </div>
+    </div>
+
+    <form action="<?php echo $this->getUrl('checkout/address/save'); ?>" method="POST">
+        <div class="nv-card nv-card-pad mb-4">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom">Personal Information</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="nv-label" for="first_name">First Name</label>
+                    <input type="text" class="nv-input form-control validate-name validate-required" id="first_name" name="personal[fname]" placeholder="First name" value="<?php echo htmlspecialchars((string) $billing->getFname()); ?>">
+                    <span id="fname-error" class="error-message text-danger small fw-semibold"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="nv-label" for="last_name">Last Name</label>
+                    <input type="text" class="nv-input form-control validate-name validate-required" id="last_name" name="personal[lname]" placeholder="Last name" value="<?php echo htmlspecialchars((string) $billing->getLname()); ?>">
+                    <span id="lname-error" class="error-message text-danger small fw-semibold"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="nv-label" for="email">Email Address</label>
+                    <input type="text" id="email" name="email" class="nv-input form-control validate-email validate-required" placeholder="Enter email" value="<?php echo htmlspecialchars((string) $this->getEmail()); ?>">
+                    <span id="email-error" class="error-message text-danger small fw-semibold"></span>
+                </div>
+                <div class="col-md-3">
+                    <label class="nv-label" for="phone">Phone Number</label>
+                    <input type="text" id="phone" name="personal[phone]" class="nv-input form-control validate-number" placeholder="Phone number" value="<?php echo htmlspecialchars((string) $billing->getPhone()); ?>">
+                    <span id="phone-error" class="error-message text-danger small fw-semibold"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="nv-card nv-card-pad h-100">
+                    <h5 class="fw-bold mb-3 pb-2 border-bottom">Billing Address</h5>
+                    <input type="hidden" name="billing[address_id]" id="billing_address_id" value="<?php echo htmlspecialchars((string) $billing->getAddressId()); ?>">
+
+                    <div class="nv-form-group">
+                        <label class="nv-label" for="billing_street">Street Address</label>
+                        <input type="text" class="nv-input form-control validate-address validate-required" id="billing_street" name="billing[street]" placeholder="Street address" value="<?php echo htmlspecialchars((string) $billing->getStreet()); ?>">
+                        <span id="bstreet-error" class="error-message text-danger small fw-semibold"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="billing_city">City</label>
+                            <input type="text" class="nv-input form-control validate-name validate-required" id="billing_city" name="billing[city]" placeholder="City" value="<?php echo htmlspecialchars((string) $billing->getCity()); ?>">
+                            <span id="bcity-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="billing_region">State</label>
+                            <input type="text" class="nv-input form-control validate-name validate-required" id="billing_region" name="billing[region]" placeholder="State" value="<?php echo htmlspecialchars((string) $billing->getRegion()); ?>">
+                            <span id="bregion-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="billing_country">Country</label>
+                            <?php $selectedBillingCountry = (string) $billing->getCountry(); ?>
+                            <select class="nv-select form-select" id="billing_country" name="billing[country]">
+                                <option value="" disabled <?php echo empty($selectedBillingCountry) ? 'selected' : ''; ?>>Select country</option>
+                                <option value="India" <?php echo ($selectedBillingCountry == 'India') ? 'selected' : ''; ?>>India</option>
+                                <option value="USA" <?php echo ($selectedBillingCountry == 'USA') ? 'selected' : ''; ?>>USA</option>
+                                <option value="UK" <?php echo ($selectedBillingCountry == 'UK') ? 'selected' : ''; ?>>UK</option>
+                                <option value="Canada" <?php echo ($selectedBillingCountry == 'Canada') ? 'selected' : ''; ?>>Canada</option>
+                                <?php if (!empty($selectedBillingCountry) && !in_array($selectedBillingCountry, ['India', 'USA', 'UK', 'Canada'])): ?>
+                                    <option value="<?php echo htmlspecialchars($selectedBillingCountry); ?>" selected><?php echo htmlspecialchars($selectedBillingCountry); ?></option>
+                                <?php endif; ?>
+                            </select>
+                            <span id="bcountry-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="billing_zipcode">Zip Code</label>
+                            <input type="text" class="nv-input form-control validate-zipcode validate-required" id="billing_zipcode" name="billing[zipcode]" placeholder="Zip code" value="<?php echo htmlspecialchars((string) $billing->getZipcode()); ?>">
+                            <span id="bzipcode-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="nv-card nv-card-pad h-100">
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                        <h5 class="fw-bold mb-0">Shipping Address</h5>
+                        <label class="d-inline-flex align-items-center gap-2 mb-0" style="font-size:0.85rem; font-weight:600; cursor:pointer;">
+                            <input type="checkbox" class="form-check-input m-0" id="same_as_billing" onclick="copyBilling()">
+                            Same as Billing
+                        </label>
+                    </div>
+                    <input type="hidden" name="shipping[address_id]" id="shipping_address_id" value="<?php echo htmlspecialchars((string) $shipping->getAddressId()); ?>">
+
+                    <div class="nv-form-group">
+                        <label class="nv-label" for="shipping_street">Street Address</label>
+                        <input type="text" class="nv-input form-control validate-address validate-required" id="shipping_street" name="shipping[street]" placeholder="Street address" value="<?php echo htmlspecialchars((string) $shipping->getStreet()); ?>">
+                        <span id="sstreet-error" class="error-message text-danger small fw-semibold"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="shipping_city">City</label>
+                            <input type="text" class="nv-input form-control validate-name validate-required" id="shipping_city" name="shipping[city]" placeholder="City" value="<?php echo htmlspecialchars((string) $shipping->getCity()); ?>">
+                            <span id="scity-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="shipping_region">State</label>
+                            <input type="text" class="nv-input form-control validate-name validate-required" id="shipping_region" name="shipping[region]" placeholder="State" value="<?php echo htmlspecialchars((string) $shipping->getRegion()); ?>">
+                            <span id="sregion-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="shipping_country">Country</label>
+                            <?php $selectedShippingCountry = (string) $shipping->getCountry(); ?>
+                            <select class="nv-select form-select" id="shipping_country" name="shipping[country]">
+                                <option value="" disabled <?php echo empty($selectedShippingCountry) ? 'selected' : ''; ?>>Select country</option>
+                                <option value="India" <?php echo ($selectedShippingCountry == 'India') ? 'selected' : ''; ?>>India</option>
+                                <option value="USA" <?php echo ($selectedShippingCountry == 'USA') ? 'selected' : ''; ?>>USA</option>
+                                <option value="UK" <?php echo ($selectedShippingCountry == 'UK') ? 'selected' : ''; ?>>UK</option>
+                                <option value="Canada" <?php echo ($selectedShippingCountry == 'Canada') ? 'selected' : ''; ?>>Canada</option>
+                                <?php if (!empty($selectedShippingCountry) && !in_array($selectedShippingCountry, ['India', 'USA', 'UK', 'Canada'])): ?>
+                                    <option value="<?php echo htmlspecialchars($selectedShippingCountry); ?>" selected><?php echo htmlspecialchars($selectedShippingCountry); ?></option>
+                                <?php endif; ?>
+                            </select>
+                            <span id="scountry-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="nv-label" for="shipping_zipcode">Zip Code</label>
+                            <input type="text" class="nv-input form-control validate-zipcode validate-required" id="shipping_zipcode" name="shipping[zipcode]" placeholder="Zip code" value="<?php echo htmlspecialchars((string) $shipping->getZipcode()); ?>">
+                            <span id="szipcode-error" class="error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-end">
+            <button type="submit" class="nv-btn nv-btn-primary nv-btn-lg">
+                Continue to Shipping &amp; Payment <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+function copyBilling() {
+    if (document.getElementById('same_as_billing').checked) {
+        document.getElementById('shipping_street').value = document.getElementById('billing_street').value;
+        document.getElementById('shipping_city').value = document.getElementById('billing_city').value;
+        document.getElementById('shipping_region').value = document.getElementById('billing_region').value;
+        document.getElementById('shipping_country').value = document.getElementById('billing_country').value;
+        document.getElementById('shipping_zipcode').value = document.getElementById('billing_zipcode').value;
+    } else {
+        document.getElementById('shipping_street').value = "";
+        document.getElementById('shipping_city').value = "";
+        document.getElementById('shipping_region').value = "";
+        document.getElementById('shipping_country').value = "";
+        document.getElementById('shipping_zipcode').value = "";
+    }
+}
+</script>
