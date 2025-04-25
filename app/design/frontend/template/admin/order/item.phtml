@@ -1,0 +1,43 @@
+<?php
+$product = $this->getItems();
+$base_url = Mage::getBaseUrl();
+?>
+<div class="nv-table-card">
+    <div class="p-4 border-bottom">
+        <h5 class="fw-bold mb-0">Order Items</h5>
+    </div>
+    <div class="nv-table-scroll">
+        <table class="nv-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product ID</th>
+                    <th>Name</th>
+                    <th>Color</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php for ($i = 0; $i < count($product); $i++): ?>
+                    <?php
+                    $prodObj = $product[$i]->getProduct();
+                    $image_path = $base_url . $prodObj->getMainImage();
+                    ?>
+                    <tr>
+                        <td>
+                            <img src="<?php echo $image_path; ?>" style="width:56px; height:56px; object-fit:contain; background:var(--nv-surface-muted); border-radius:8px; padding:4px; border:1px solid var(--nv-border);" alt="Product Image">
+                        </td>
+                        <td class="fw-semibold">#<?php echo htmlspecialchars($prodObj->getProductId()); ?></td>
+                        <td class="fw-semibold"><?php echo htmlspecialchars($prodObj->getName()); ?></td>
+                        <td><?php echo htmlspecialchars($prodObj->getColor()); ?></td>
+                        <td><?php echo (int)$product[$i]->getProductQuantity(); ?></td>
+                        <td>₹<?php echo number_format((float)$product[$i]->getPrice(), 2); ?></td>
+                        <td class="fw-bold">₹<?php echo number_format((float)$product[$i]->getProductQuantity() * (float)$product[$i]->getPrice(), 2); ?></td>
+                    </tr>
+                <?php endfor; ?>
+            </tbody>
+        </table>
+    </div>
+</div>

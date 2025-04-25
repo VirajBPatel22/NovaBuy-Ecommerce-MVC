@@ -1,0 +1,151 @@
+<?php
+$totalOrders = $this->getTotalOrder();
+$totalProducts = $this->getTotalProduct();
+$totalCategories = $this->getTotalCategory();
+$totalCustomers = $this->getTotalCustomer();
+$categoryCounts = $this->getCategoryProductCount();
+
+$chartLabels = [];
+$chartValues = [];
+if (!empty($categoryCounts)) {
+    foreach ($categoryCounts as $row) {
+        $chartLabels[] = $row->getCategoryName() ?: 'Uncategorized';
+        $chartValues[] = (int)$row->getProductCount();
+    }
+}
+?>
+
+<div class="nv-admin-main">
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Store Analytics</div>
+            <h1 class="nv-page-title">Admin Dashboard</h1>
+            <p class="nv-page-sub">Real-time overview of orders, catalog inventory, categories, and registered customers.</p>
+        </div>
+        <div class="nv-admin-actions">
+            <a class="nv-btn nv-btn-outline nv-btn-sm" href="<?php echo $this->getUrl('*/*/exportCsv'); ?>">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+            </a>
+            <a class="nv-btn nv-btn-accent nv-btn-sm" href="<?php echo $this->getUrl('admin/product_index/new'); ?>">
+                <i class="fa-solid fa-plus"></i> New Product
+            </a>
+        </div>
+    </div>
+
+    <div class="nv-kpi-grid">
+        <div class="nv-kpi-card">
+            <div>
+                <div class="nv-kpi-label">Orders</div>
+                <div class="nv-kpi-value"><?php echo (int)($totalOrders['total_order'] ?? 0); ?></div>
+            </div>
+            <div class="nv-kpi-icon" style="background:var(--nv-accent-soft); color:var(--nv-accent);">
+                <i class="fa-solid fa-shopping-cart"></i>
+            </div>
+        </div>
+
+        <div class="nv-kpi-card">
+            <div>
+                <div class="nv-kpi-label">Products</div>
+                <div class="nv-kpi-value"><?php echo (int)($totalProducts['total_product'] ?? 0); ?></div>
+            </div>
+            <div class="nv-kpi-icon" style="background:var(--nv-success-bg); color:var(--nv-success);">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+        </div>
+
+        <div class="nv-kpi-card">
+            <div>
+                <div class="nv-kpi-label">Categories</div>
+                <div class="nv-kpi-value"><?php echo (int)($totalCategories['total_category'] ?? 0); ?></div>
+            </div>
+            <div class="nv-kpi-icon" style="background:var(--nv-warning-bg); color:var(--nv-warning);">
+                <i class="fa-solid fa-list"></i>
+            </div>
+        </div>
+
+        <div class="nv-kpi-card">
+            <div>
+                <div class="nv-kpi-label">Customers</div>
+                <div class="nv-kpi-value"><?php echo (int)($totalCustomers['total_customer'] ?? 0); ?></div>
+            </div>
+            <div class="nv-kpi-icon" style="background:var(--nv-danger-bg); color:var(--nv-danger);">
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="nv-card nv-card-pad h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="fw-bold mb-0">Products by Category</h5>
+                    <span class="nv-badge nv-badge-neutral">Catalog Distribution</span>
+                </div>
+                <div style="position:relative; height:300px;">
+                    <canvas id="categoryInventoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="nv-card nv-card-pad h-100">
+                <h5 class="fw-bold mb-3 pb-2 border-bottom">Quick Navigation</h5>
+                <div class="d-flex flex-column gap-2">
+                    <a href="<?php echo $this->getUrl('admin/product_index/list'); ?>" class="nv-btn nv-btn-outline justify-content-between w-100">
+                        <span><i class="fa-solid fa-box me-2 text-primary"></i>Manage Products</span>
+                        <i class="fa-solid fa-chevron-right small"></i>
+                    </a>
+                    <a href="<?php echo $this->getUrl('admin/category_index/list'); ?>" class="nv-btn nv-btn-outline justify-content-between w-100">
+                        <span><i class="fa-solid fa-list me-2 text-warning"></i>Manage Categories</span>
+                        <i class="fa-solid fa-chevron-right small"></i>
+                    </a>
+                    <a href="<?php echo $this->getUrl('admin/order/list'); ?>" class="nv-btn nv-btn-outline justify-content-between w-100">
+                        <span><i class="fa-solid fa-receipt me-2 text-success"></i>Manage Orders</span>
+                        <i class="fa-solid fa-chevron-right small"></i>
+                    </a>
+                    <a href="<?php echo $this->getUrl('admin/product_index/new'); ?>" class="nv-btn nv-btn-primary justify-content-between w-100 mt-2">
+                        <span><i class="fa-solid fa-plus me-2"></i>Add New Product</span>
+                        <i class="fa-solid fa-arrow-right small"></i>
+                    </a>
+                    <a href="<?php echo $this->getUrl('admin/category_index/new'); ?>" class="nv-btn nv-btn-ghost justify-content-between w-100">
+                        <span><i class="fa-solid fa-folder-plus me-2"></i>Add New Category</span>
+                        <i class="fa-solid fa-arrow-right small"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('categoryInventoryChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: <?php echo json_encode($chartLabels); ?>,
+            datasets: [{
+                label: 'Products',
+                data: <?php echo json_encode($chartValues); ?>,
+                backgroundColor: 'rgba(79, 70, 229, 0.85)',
+                borderRadius: 8,
+                maxBarThickness: 42
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+});
+</script>

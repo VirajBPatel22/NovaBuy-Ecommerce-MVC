@@ -1,0 +1,78 @@
+<?php
+$orderDetails = $this->orderInfo();
+$currentStatus = $orderDetails->getOrderStatus() ?: ($orderDetails->getStatus() ?: 'Pending');
+$subtotal = (float)$orderDetails->getTotalAmount() + (float)$orderDetails->getCouponDiscount() - (float)$orderDetails->getShippingAmount();
+?>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="nv-card nv-card-pad h-100">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom">Order Summary</h5>
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <div style="font-size:0.78rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Order Number</div>
+                    <div class="fw-bold mt-1"><?php echo htmlspecialchars($orderDetails->getOrderNumber()); ?></div>
+                </div>
+                <div class="col-sm-6">
+                    <div style="font-size:0.78rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Order ID</div>
+                    <div class="fw-bold mt-1">#<?php echo htmlspecialchars($orderDetails->getOrderId()); ?></div>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-3 border" style="background:var(--nv-bg);">
+                <div class="d-flex justify-content-between mb-2" style="font-size:0.92rem;">
+                    <span class="text-muted">Subtotal</span>
+                    <span class="fw-semibold">₹<?php echo number_format($subtotal, 2); ?></span>
+                </div>
+                <div class="d-flex justify-content-between mb-2" style="font-size:0.92rem;">
+                    <span class="text-muted">Discount</span>
+                    <span class="fw-semibold text-success">-₹<?php echo number_format((float)$orderDetails->getCouponDiscount(), 2); ?></span>
+                </div>
+                <?php if ($orderDetails->getCouponCode()): ?>
+                    <div class="d-flex justify-content-between mb-2" style="font-size:0.92rem;">
+                        <span class="text-muted">Coupon Code</span>
+                        <span class="nv-badge nv-badge-indigo"><?php echo htmlspecialchars($orderDetails->getCouponCode()); ?></span>
+                    </div>
+                <?php endif; ?>
+                <div class="d-flex justify-content-between mb-2" style="font-size:0.92rem;">
+                    <span class="text-muted">Delivery Charge</span>
+                    <span class="fw-semibold">₹<?php echo number_format((float)$orderDetails->getShippingAmount(), 2); ?></span>
+                </div>
+                <div class="d-flex justify-content-between pt-2 mt-2 border-top fw-bold" style="font-size:1.1rem;">
+                    <span>Total Amount</span>
+                    <span>₹<?php echo number_format((float)$orderDetails->getTotalAmount(), 2); ?></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="nv-card nv-card-pad h-100 d-flex flex-column justify-content-between">
+            <div>
+                <h5 class="fw-bold mb-3 pb-2 border-bottom">Payment &amp; Status</h5>
+                <div class="mb-3">
+                    <div style="font-size:0.78rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Payment Method</div>
+                    <div class="fw-semibold mt-1"><?php echo htmlspecialchars($orderDetails->getPaymentMethod()); ?></div>
+                </div>
+                <div class="mb-3">
+                    <div style="font-size:0.78rem; text-transform:uppercase; font-weight:700; color:var(--nv-text-muted);">Order Status</div>
+                    <div class="mt-1">
+                        <span id="order-status" class="nv-badge nv-badge-indigo"><?php echo htmlspecialchars(ucfirst($currentStatus)); ?></span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="update-status" type="button" class="nv-btn nv-btn-primary nv-btn-block">
+                <i class="fa-solid fa-check"></i> Mark Completed
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("update-status").addEventListener("click", function() {
+    const statusElement = document.getElementById("order-status");
+    statusElement.innerText = "Completed";
+    statusElement.className = "nv-badge nv-badge-success";
+});
+</script>

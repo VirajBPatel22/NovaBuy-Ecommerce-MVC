@@ -1,0 +1,71 @@
+<?php
+$data = $this->listdata();
+?>
+<div class="nv-admin-main">
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Catalog Management</div>
+            <h1 class="nv-page-title">Products</h1>
+        </div>
+        <div class="nv-admin-actions">
+            <a class="nv-btn nv-btn-outline nv-btn-sm" href="<?php echo $this->getUrl('*/*/exportCsv'); ?>">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+            </a>
+            <a class="nv-btn nv-btn-accent nv-btn-sm" href="<?php echo $this->getUrl('*/*/new'); ?>">
+                <i class="fa-solid fa-plus"></i> Add Product
+            </a>
+        </div>
+    </div>
+
+    <div class="nv-table-card">
+        <div class="nv-table-scroll">
+            <table class="nv-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>SKU</th>
+                        <th>Price</th>
+                        <th>Category ID</th>
+                        <th>Stock</th>
+                        <th>Created At</th>
+                        <th>Updated At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($data)): ?>
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">No products found.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($data as $product): ?>
+                            <tr>
+                                <td class="fw-semibold">#<?php echo htmlspecialchars($product->getProductId()); ?></td>
+                                <td class="fw-semibold"><?php echo htmlspecialchars($product->getName()); ?></td>
+                                <td><span class="nv-badge nv-badge-neutral"><?php echo htmlspecialchars($product->getSku()); ?></span></td>
+                                <td class="fw-bold">₹<?php echo number_format((float)$product->getPrice(), 2); ?></td>
+                                <td><?php echo htmlspecialchars($product->getCategoryId()); ?></td>
+                                <td><?php echo htmlspecialchars($product->getStockQuantity()); ?></td>
+                                <td style="font-size:0.825rem; color:var(--nv-text-muted);"><?php echo htmlspecialchars($product->getCreatedAt()); ?></td>
+                                <td style="font-size:0.825rem; color:var(--nv-text-muted);"><?php echo htmlspecialchars($product->getUpdatedAt()); ?></td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="<?php echo $this->getUrl('*/*/new') . '/?id=' . htmlspecialchars($product->getProductId()); ?>" class="nv-btn nv-btn-sm nv-btn-ghost">
+                                            <i class="fa-solid fa-pen"></i> Edit
+                                        </a>
+                                        <a href="<?php echo $this->getUrl('*/*/delete') . '/?id=' . htmlspecialchars($product->getProductId()); ?>" class="nv-btn nv-btn-sm nv-btn-danger-ghost" onclick="return confirm('Delete this product?');">
+                                            <i class="fa-regular fa-trash-can"></i> Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <?php $this->getChildHtml("toolbar"); ?>
+</div>

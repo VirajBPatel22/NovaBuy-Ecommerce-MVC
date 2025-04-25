@@ -1,0 +1,29 @@
+<?php $data = $this->getAllTicket(); ?>
+<div class="nv-admin-main">
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Support Console</div>
+            <h1 class="nv-page-title">Your Tickets</h1>
+        </div>
+        <a href="<?php echo $this->getUrl('admin/replay_Index/new'); ?>" class="nv-btn nv-btn-accent nv-btn-sm">
+            <i class="fa-solid fa-plus"></i> Add Ticket
+        </a>
+    </div>
+
+    <div class="row g-3">
+        <?php foreach ($data as $ticket): ?>
+            <div class="col-md-6 col-lg-4">
+                <a href="<?php echo $this->getUrl('admin/replay_Index/comment') . '/?ticket_id=' . $ticket->getTicketId(); ?>" class="text-decoration-none">
+                    <div class="nv-card nv-card-pad h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="nv-badge nv-badge-indigo mb-2">Ticket #<?php echo htmlspecialchars($ticket->getTicketId()); ?></span>
+                            <h5 class="fw-bold text-dark mb-2"><?php echo htmlspecialchars($ticket->getTitle()); ?></h5>
+                            <p class="small text-muted mb-3">Created: <?php echo htmlspecialchars($ticket->getCreatedAt()); ?></p>
+                        </div>
+                        <span class="nv-btn nv-btn-outline nv-btn-sm w-100">Open Thread <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>

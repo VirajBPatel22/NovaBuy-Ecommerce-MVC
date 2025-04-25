@@ -1,0 +1,50 @@
+<?php
+$category = $this->getCategory();
+$categories = $this->getParentcategory();
+$selectedParentId = $category->getParentId();
+?>
+<div class="nv-admin-main" style="max-width: 720px;">
+    <a class="back" href="<?php echo $this->getUrl('admin/category_index/list'); ?>">
+        <i class="fa-solid fa-arrow-left"></i> Back to Categories
+    </a>
+
+    <div class="nv-card nv-card-pad">
+        <div class="mb-4 pb-3 border-bottom">
+            <div class="nv-section-kicker">Category Management</div>
+            <h1 class="nv-page-title mb-0"><?php echo $category->getCategoryId() ? 'Edit Category' : 'New Category'; ?></h1>
+        </div>
+
+        <form method="POST" action="<?php echo $this->getUrl('*/*/save'); ?>">
+            <input type="hidden" name="catalog_category[category_id]" value="<?php echo htmlspecialchars($category->getCategoryId()); ?>">
+
+            <div class="nv-form-group">
+                <label for="name" class="nv-label">Category Name</label>
+                <input type="text" id="name" name="catalog_category[name]" class="nv-input" required value="<?php echo htmlspecialchars($category->getName()); ?>">
+            </div>
+
+            <div class="nv-form-group">
+                <label for="description" class="nv-label">Description</label>
+                <textarea id="description" name="catalog_category[description]" class="nv-textarea"><?php echo htmlspecialchars($category->getDescription()); ?></textarea>
+            </div>
+
+            <div class="nv-form-group">
+                <label for="parent_id" class="nv-label">Parent Category</label>
+                <select name="catalog_category[parent_id]" id="parent_id" class="nv-select">
+                    <option value="" <?php echo ($selectedParentId === 1 || $selectedParentId === "") ? 'selected' : ''; ?>>--- Root / Top Level ---</option>
+                    <?php if (!empty($categories) && is_array($categories)): ?>
+                        <?php foreach ($categories as $parentCategory): ?>
+                            <option value="<?php echo $parentCategory->getCategoryId(); ?>" <?php echo ($selectedParentId == $parentCategory->getCategoryId()) ? 'selected' : ''; ?>>
+                                <?php echo htmlspecialchars($parentCategory->getName()); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </select>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-2">
+                <a href="<?php echo $this->getUrl('admin/category_index/list'); ?>" class="nv-btn nv-btn-outline">Cancel</a>
+                <button type="submit" class="nv-btn nv-btn-primary">Save Category</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="nv-admin-main" style="max-width: 640px;">
+    <a class="back" href="<?php echo $this->getUrl('admin/replay_Index/list'); ?>">
+        <i class="fa-solid fa-arrow-left"></i> Back to Tickets
+    </a>
+
+    <div class="nv-card nv-card-pad">
+        <h1 class="nv-page-title mb-3">Create Ticket</h1>
+        <form method="post" action="<?php echo $this->getUrl('*/*/ticketsave'); ?>">
+            <div class="nv-form-group">
+                <label for="ticketTitle" class="nv-label">Ticket Title</label>
+                <input type="text" id="ticketTitle" class="nv-input" placeholder="Enter your ticket title" name="ticket[title]" required>
+            </div>
+            <button type="submit" class="nv-btn nv-btn-primary">Create Ticket</button>
+        </form>
+    </div>
+</div>

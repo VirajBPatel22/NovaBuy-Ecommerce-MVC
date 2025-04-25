@@ -1,0 +1,191 @@
+<?php
+$product = $this->getProduct();
+$attributes = $this->getAttribute();
+$attridata = $this->getAttridata();
+$categories = $this->getCategory();
+$filepath = $product->getFilePath();
+?>
+<div class="nv-admin-main" style="max-width: 900px;">
+    <a class="back" href="<?php echo Mage::getBaseUrl(); ?>admin/product_index/list">
+        <i class="fa-solid fa-arrow-left"></i> Back to Products
+    </a>
+
+    <div class="nv-card nv-card-pad">
+        <div class="mb-4 pb-3 border-bottom">
+            <div class="nv-section-kicker">Product Management</div>
+            <h1 class="nv-page-title mb-0"><?php echo $product->getProductId() ? 'Edit Product' : 'Add New Product'; ?></h1>
+        </div>
+
+        <form method="POST" action="<?php echo $this->getUrl('*/*/save'); ?>" enctype="multipart/form-data">
+            <input type="hidden" name="catalog_product[product_id]" value="<?php echo htmlspecialchars($product->getProductId()); ?>">
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <label for="name" class="nv-label">Product Name</label>
+                    <input type="text" id="name" name="catalog_product[name]" class="nv-input" required pattern="^[A-Za-z][A-Za-z ]*$" value="<?php echo htmlspecialchars($product->getName()); ?>">
+                </div>
+                <div class="col-md-4">
+                    <label for="sku" class="nv-label">SKU</label>
+                    <input type="text" id="sku" name="catalog_product[sku]" class="nv-input" value="<?php echo htmlspecialchars($product->getSku()); ?>">
+                </div>
+                <div class="col-12">
+                    <label for="description" class="nv-label">Description</label>
+                    <textarea id="description" name="catalog_product[description]" class="nv-textarea" required><?php echo htmlspecialchars($product->getDescription()); ?></textarea>
+                </div>
+                <div class="col-md-4">
+                    <label for="price" class="nv-label">Price (₹)</label>
+                    <input type="number" id="price" name="catalog_product[price]" class="nv-input" min="0" value="<?php echo htmlspecialchars($product->getPrice()); ?>">
+                </div>
+                <div class="col-md-4">
+                    <label for="stock_quantity" class="nv-label">Stock Quantity</label>
+                    <input type="number" id="stock_quantity" name="catalog_product[stock_quantity]" class="nv-input" min="0" value="<?php echo htmlspecialchars($product->getStockQuantity()); ?>">
+                </div>
+                <div class="col-md-4">
+                    <label for="category_id" class="nv-label">Category</label>
+                    <select name="catalog_product[category_id]" id="category_id" class="nv-select">
+                        <?php foreach ($categories as $cate): ?>
+                            <option value="<?php echo $cate->getCategoryId(); ?>" <?php echo ($product->getCategoryId() == $cate->getCategoryId()) ? 'selected' : ''; ?>>
+                                <?php echo htmlspecialchars($cate->getName()); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pt-4 mt-2 border-top mb-4">
+                <h5 class="fw-bold mb-3">Product Attributes</h5>
+                <div class="row g-3">
+                    <?php if (!empty($attridata)): ?>
+                        <?php foreach ($attridata as $attribute):
+                            $attributeId = $attribute->getAttributeId();
+                            $attributeValue = $attribute->getValue();
+                            $attributedata = Mage::getModel('catalog/attribute')->load($attributeId);
+                            $attributeName = $attributedata->getName();
+                            $attributeType = $attributedata->getType();
+                        ?>
+                            <div class="col-md-6">
+                                <label class="nv-label"><?php echo htmlspecialchars(ucfirst($attributeName)); ?></label>
+                                <?php if ($attributeType == 'text'): ?>
+                                    <input type="text" class="nv-input" name="catalog_product[<?php echo $attributeName; ?>]" value="<?php echo htmlspecialchars($attributeValue); ?>">
+                                <?php elseif ($attributeType == 'number'): ?>
+                                    <input type="number" class="nv-input" name="catalog_product[<?php echo $attributeName; ?>]" value="<?php echo htmlspecialchars($attributeValue); ?>">
+                                <?php elseif ($attributeType == 'date'): ?>
+                                    <input type="date" class="nv-input" name="catalog_product[<?php echo $attributeName; ?>]" value="<?php echo htmlspecialchars($attributeValue); ?>">
+                                <?php elseif ($attributeType == 'boolean'): ?>
+                                    <select class="nv-select" name="catalog_product[<?php echo $attributeName; ?>]">
+                                        <option value="1" <?php echo ($attributeValue == '1') ? 'selected' : ''; ?>>Yes</option>
+                                        <option value="0" <?php echo ($attributeValue == '0') ? 'selected' : ''; ?>>No</option>
+                                    </select>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <?php foreach ($attributes as $attribute):
+                            $attributeId = $attribute->getAttributeId();
+                            $attributeName = $attribute->getName();
+                            $attributeType = $attribute->getType();
+                            $attributeValue = $product->getAttributeValue($attributeId);
+                        ?>
+                            <div class="col-md-6">
+                                <label class="nv-label"><?php echo htmlspecialchars(ucfirst($attributeName)); ?></label>
+                                <?php if ($attributeType == 'text'): ?>
+                                    <input type="text" class="nv-input" name="catalog_product[<?php echo $attributeName; ?>]" value="<?php echo htmlspecialchars($attributeValue); ?>">
+                                <?php elseif ($attributeType == 'number'): ?>
+                                    <input type="number" class="nv-input" name="catalog_product[<?php echo $attributeName; ?>]" value="<?php echo htmlspecialchars($attributeValue); ?>">
+                                <?php elseif ($attributeType == 'date'): ?>
+                                    <input type="date" class="nv-input" name="catalog_product[<?php echo $attributeName; ?>]" value="<?php echo htmlspecialchars($attributeValue); ?>">
+                                <?php elseif ($attributeType == 'boolean'): ?>
+                                    <select class="nv-select" name="catalog_product[<?php echo $attributeName; ?>]">
+                                        <option value="1" <?php echo ($attributeValue == '1') ? 'selected' : ''; ?>>Yes</option>
+                                        <option value="0" <?php echo ($attributeValue == '0') ? 'selected' : ''; ?>>No</option>
+                                    </select>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <div class="pt-4 mt-2 border-top mb-4">
+                <h5 class="fw-bold mb-3">Media &amp; Images</h5>
+                <div class="nv-form-group">
+                    <label for="image" class="nv-label">Upload Product Images</label>
+                    <input type="file" id="image" class="nv-input" name="catalog_product[image][]" multiple onchange="previewImages(event)">
+                </div>
+                <div id="image-preview-container" class="d-flex flex-wrap gap-3 mt-2"></div>
+
+                <?php if (!empty($filepath)): ?>
+                    <div class="mt-4">
+                        <div class="nv-table-card">
+                            <table class="nv-table">
+                                <thead>
+                                    <tr>
+                                        <th>Preview</th>
+                                        <th>Delete Image</th>
+                                        <th>Main Banner Image</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($filepath as $file): ?>
+                                        <?php $checked = ($product->getMainImage() == $file) ? "checked" : ""; ?>
+                                        <tr>
+                                            <td>
+                                                <img src="<?php echo Mage::getBaseUrl() . $file; ?>" style="width:76px; height:76px; object-fit:contain; background:var(--nv-surface-muted); border-radius:8px; padding:4px; border:1px solid var(--nv-border);">
+                                            </td>
+                                            <td>
+                                                <input type="checkbox" name="catalog_image_delete[images][]" value="<?= htmlspecialchars($file); ?>" style="width:18px; height:18px;">
+                                            </td>
+                                            <td>
+                                                <input type="radio" <?php echo $checked; ?> name="catalog_product[default_image]" value="<?= htmlspecialchars($file); ?>" style="width:18px; height:18px;">
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-2">
+                <a href="<?php echo Mage::getBaseUrl(); ?>admin/product_index/list" class="nv-btn nv-btn-outline">Cancel</a>
+                <button type="submit" class="nv-btn nv-btn-primary">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function previewImages(event) {
+    let files = event.target.files;
+    let previewContainer = document.getElementById("image-preview-container");
+    previewContainer.innerHTML = "";
+    if (files.length === 0) return;
+
+    for (let i = 0; i < files.length; i++) {
+        let file = files[i];
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            let imageWrapper = document.createElement("div");
+            imageWrapper.className = "nv-card p-2 d-flex align-items-center gap-2";
+
+            let radioInput = document.createElement("input");
+            radioInput.type = "radio";
+            radioInput.name = "catalog_product[default_image]";
+            radioInput.value = file.name;
+
+            let img = document.createElement("img");
+            img.src = e.target.result;
+            img.style.width = "76px";
+            img.style.height = "76px";
+            img.style.objectFit = "cover";
+            img.style.borderRadius = "8px";
+
+            imageWrapper.appendChild(radioInput);
+            imageWrapper.appendChild(img);
+            previewContainer.appendChild(imageWrapper);
+        };
+        reader.readAsDataURL(file);
+    }
+}
+</script>

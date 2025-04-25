@@ -1,0 +1,74 @@
+<?php
+$order_data = $this->listdata();
+?>
+<div class="nv-admin-main">
+    <div class="nv-page-header">
+        <div>
+            <div class="nv-section-kicker">Sales Operations</div>
+            <h1 class="nv-page-title">Orders</h1>
+        </div>
+        <div class="nv-admin-actions">
+            <a href="<?php echo $this->getUrl('*/*/exportCsv'); ?>" class="nv-btn nv-btn-outline nv-btn-sm">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+            </a>
+        </div>
+    </div>
+
+    <div class="nv-table-card">
+        <div class="nv-table-scroll">
+            <table class="nv-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Order #</th>
+                        <th>Customer ID</th>
+                        <th>Total</th>
+                        <th>Email</th>
+                        <th>Order Status</th>
+                        <th>Shipping</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($order_data)): ?>
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">No orders found.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($order_data as $_order): ?>
+                            <tr>
+                                <td class="fw-semibold">#<?php echo htmlspecialchars($_order->getOrderId()); ?></td>
+                                <td><span class="nv-badge nv-badge-neutral"><?php echo htmlspecialchars($_order->getOrderNumber()); ?></span></td>
+                                <td><?php echo htmlspecialchars($_order->getCustomerId()); ?></td>
+                                <td class="fw-bold">₹<?php echo number_format((float)$_order->getTotalAmount(), 2); ?></td>
+                                <td style="font-size:0.85rem; color:var(--nv-text-secondary);"><?php echo htmlspecialchars($_order->getEmail()); ?></td>
+                                <td>
+                                    <form method="POST" action="<?php echo $this->getUrl("*/*/updateStatus"); ?>" class="d-flex align-items-center gap-2 m-0">
+                                        <select name="order_status" class="nv-select" style="width:130px; padding:6px 10px; font-size:0.825rem;">
+                                            <option value="pending" <?php echo $_order->getOrderStatus() == 'pending' ? 'selected' : ''; ?>>Pending</option>
+                                            <option value="shipped" <?php echo $_order->getOrderStatus() == 'shipped' ? 'selected' : ''; ?>>Shipped</option>
+                                            <option value="delivered" <?php echo $_order->getOrderStatus() == 'delivered' ? 'selected' : ''; ?>>Delivered</option>
+                                            <option value="cancelled" <?php echo $_order->getOrderStatus() == 'cancelled' ? 'selected' : ''; ?>>Cancelled</option>
+                                        </select>
+                                        <input type="hidden" name="order_id" value="<?php echo htmlspecialchars($_order->getOrderId()); ?>">
+                                        <button type="submit" class="nv-btn nv-btn-primary nv-btn-sm">Update</button>
+                                    </form>
+                                </td>
+                                <td><span class="nv-badge nv-badge-neutral"><?php echo htmlspecialchars($_order->getShippingMethod()); ?></span></td>
+                                <td><span class="nv-badge nv-badge-indigo"><?php echo htmlspecialchars($_order->getPaymentMethod()); ?></span></td>
+                                <td>
+                                    <a href="<?php echo $this->getUrl("*/*/view") . '/?order_id=' . htmlspecialchars($_order->getOrderId()); ?>" class="nv-btn nv-btn-sm nv-btn-ghost">
+                                        <i class="fa-regular fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <?php $this->getChildHtml("toolbar"); ?>
+</div>
