@@ -22,12 +22,25 @@ class Mage {
         return new $class;
     }
     
-    // Dynamic Mac/folder path (works seamlessly as novabuy or any folder name)
+    // Dynamic base URL across local XAMPP subfolders and live HTTPS cloud domains
     public static function getBaseDir() {
         return dirname(__DIR__);
     }
-    
+
     public static function getBaseUrl() {
+        $envUrl = getenv('APP_URL');
+        if ($envUrl !== false && $envUrl !== '') {
+            return rtrim($envUrl, '/') . '/';
+        }
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+            || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
+        $scheme = $isHttps ? 'https' : 'http';
+        if (isset($_SERVER['HTTP_HOST'])) {
+            $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+            $scriptDir = ($scriptDir === '/' || $scriptDir === '.' || $scriptDir === '') ? '' : rtrim($scriptDir, '/');
+            return $scheme . '://' . $_SERVER['HTTP_HOST'] . $scriptDir . '/';
+        }
         return 'http://localhost/' . basename(dirname(__DIR__)) . '/';
     }
     public static function getSingleton($className)

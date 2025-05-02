@@ -20,8 +20,11 @@ class Core_Model_Request {
     public function getRequestUri() {
         $baseurl = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/';
         $baseurl = strtok($baseurl, '?');
-        $folder = preg_quote(basename(Mage::getBaseDir()), '#');
-        $baseurl = preg_replace('#^/' . $folder . '(/|$)#', '', $baseurl);
+        $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+        if ($scriptDir !== '/' && $scriptDir !== '.' && $scriptDir !== '') {
+            $prefix = preg_quote(rtrim($scriptDir, '/'), '#');
+            $baseurl = preg_replace('#^' . $prefix . '(/|$)#', '', $baseurl);
+        }
         return trim($baseurl, '/');
     }
 

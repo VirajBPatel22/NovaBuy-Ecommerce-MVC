@@ -3,7 +3,9 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require 'vendor/autoload.php';
+if (is_file(Mage::getBaseDir() . '/vendor/autoload.php')) {
+    require_once Mage::getBaseDir() . '/vendor/autoload.php';
+}
 
 class Customer_Controller_Account extends Core_Controller_Customer_Action
 

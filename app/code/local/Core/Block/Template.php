@@ -13,8 +13,11 @@ class Core_Block_Template
     public function toHtml()
     {
         $templatePath = str_replace('\\', '/', $this->_template);
-        
-        include(Mage::getBaseDir() . '/app/design/frontend/template/' . $templatePath);
+        $templateBase = Mage::getBaseDir() . '/app/design/frontend/template';
+        $resolved = function_exists('novabuyResolvePath')
+            ? novabuyResolvePath($templateBase, $templatePath)
+            : null;
+        include($resolved !== null ? $resolved : ($templateBase . '/' . $templatePath));
     }
     public function setParent($a){
         $this->_parent = $a;
