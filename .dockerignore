@@ -1,0 +1,9 @@
+.git
+.DS_Store
+vendor/
+app/etc/local.php
+PayPal.log
+*.log
+*.zip
+database/novabuy_fresh_seed.sql
+database/rebuild_git_history.sh
