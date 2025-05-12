@@ -6,6 +6,7 @@
   </p>
 
   <p>
+    <a href="https://novabuy-w7vv.onrender.com/" target="_blank"><img src="https://img.shields.io/badge/Live_Demo-Visit_Storefront-10B981?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo on Render" /></a>
     <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8" />
     <img src="https://img.shields.io/badge/Architecture-Custom_MVC-4F46E5?style=for-the-badge" alt="Custom MVC" />
     <img src="https://img.shields.io/badge/Database-MySQL_%2F_MariaDB-005C84?style=for-the-badge&logo=mariadb&logoColor=white" alt="MariaDB" />
@@ -14,6 +15,7 @@
   </p>
 
   <p>
+    <a href="https://novabuy-w7vv.onrender.com/" target="_blank"><strong>Live Demo</strong></a> •
     <a href="#application-ui-showcase">UI Showcase</a> •
     <a href="#ui--design-system">Design System</a> •
     <a href="#curated-home--living-catalog">Catalog &amp; Studios</a> •
@@ -292,6 +294,16 @@ novabuy/
 - **CMS & Legacy Modules:** `cms_block`, `cms_page`, `event`, `registrations`, `ticket`, `ticket_comment`, `system_config`
 
 </details>
+
+---
+
+## Live Demo
+
+- **Live Storefront:** [novabuy-w7vv.onrender.com](https://novabuy-w7vv.onrender.com/)
+- **Live Admin Portal:** [novabuy-w7vv.onrender.com/admin](https://novabuy-w7vv.onrender.com/admin)
+- **Cloud Stack:** Docker (`php:8.2-apache`) on Render + TiDB Cloud (MySQL-compatible TLS) + Brevo HTTPS Email API + PayPal Sandbox
+
+> *Note: Hosted on Render's free tier — the first request after idle periods may take a brief moment while the container wakes up.*
 
 ---
 
